@@ -2,7 +2,8 @@
 
 The manual we use describes firmware **6.5.2** (April 2026). The Headless release folder had **6.6.5** (13 December 2026) when
 checked on 23 December 2026. Source: `changelog.txt` in <https://github.com/Dirtywave/M8HeadlessFirmware>. The changelog covers all M8
-models, so some entries only concern the hardware. The owner's installed version is not known yet.
+models, so some entries only concern the hardware. On 23 December 2026 the owner said that they run
+the latest Headless firmware, so 6.6.5, and everything below applies.
 
 PC keys: **Z** = OPTION, **X** = EDIT, **Shift**, **Space** = PLAY.
 

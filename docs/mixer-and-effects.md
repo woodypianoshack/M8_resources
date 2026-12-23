@@ -39,7 +39,7 @@ Below the mixer: Shift+Down again. Every effect has its own input EQ.
 
 | Effect | Settings |
 |---|---|
-| ModFX | Type (chorus, phaser, flanger), depth, speed, width, send to reverb |
+| ModFX | Type (chorus, phaser, flanger, and a comb filter from 6.6), depth, speed, width, send to reverb |
 | Delay | Ping-pong. Time L:R (first digit beats, second digit fraction), feedback, width, send to reverb |
 | Reverb | Size, decay, shimmer (octave-up feedback), mod depth and speed, width |
 

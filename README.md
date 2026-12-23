@@ -22,6 +22,7 @@ docs/fx-commands.md         FX commands
 docs/mixer-and-effects.md   Mixer, EQ, limiter, send effects
 docs/project-midi-usb.md    Project, files, rendering, MIDI, USB, problems
 docs/firmware-changes.md    What is newer than the manual
+docs/links.md               Setup guide, m8c, awesome-m8 and other links
 scripts/convert_docs.py     Converts the manual PDF to Markdown for local use
 CLAUDE.md                   Working notes for Claude (the AI assistant used to build this)
 ```

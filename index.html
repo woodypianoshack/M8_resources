@@ -263,7 +263,7 @@ footer{color:var(--dim);font-size:16px}
       <tr><td><b>Macrosynth</b></td><td>Over 40 ready models. TIMBRE and COLOR change their meaning with each one.</td></tr>
       <tr><td><b>Sampler</b></td><td>Drums, loops, chopped breaks and recordings.</td></tr>
       <tr><td><b>FM Synth</b></td><td>Bells, electric pianos and metallic bass. Four operators.</td></tr>
-      <tr><td><b>Hypersynth</b></td><td>Wide chords of up to 6 notes on one track.</td></tr>
+      <tr><td><b>Hypersynth</b></td><td>Wide chords of up to 6 notes on one track. SHAPE picks the wave, from saw to sine.</td></tr>
       <tr><td><b>MIDI Out</b></td><td>Plays other gear or software. Set PORT to USB.</td></tr>
       <tr><td><b>External</b></td><td>MIDI out, with the returning audio run through the M8’s filter and effects.</td></tr>
     </tbody></table></div>
@@ -346,7 +346,7 @@ footer{color:var(--dim);font-size:16px}
       <tr><td><b>OTT</b></td><td>Strong compression. Try low values first</td></tr>
     </tbody></table></div>
     <div><h3>Effects</h3><table><tbody>
-      <tr><td><b>ModFX</b></td><td>Chorus, phaser or flanger</td></tr>
+      <tr><td><b>ModFX</b></td><td>Chorus, phaser, flanger or comb filter</td></tr>
       <tr><td><b>Delay</b></td><td>Bounces left and right. First digit of the time is beats</td></tr>
       <tr><td><b>Reverb</b></td><td>Size, decay, and shimmer for a rising octave glow</td></tr>
     </tbody></table>
@@ -362,7 +362,7 @@ footer{color:var(--dim);font-size:16px}
     <div><h3>Record from a MIDI keyboard</h3><ul><li>Project &gt; MIDI SETTINGS. Set REC. NOTE CHAN to your keyboard’s channel.</li><li>Put the cursor on the note column and play. While the song runs, notes land in time.</li></ul></div>
     <div><h3>Play notes from the PC keyboard</h3><ul><li><b>m8.run:</b> A W S E D F and so on play notes. Use - and = for octave, [ and ] for velocity.</li><li><b>m8c:</b> Esc turns note entry on or off.</li></ul></div>
     <div><h3>Easier to read</h3><ul><li>Make the M8 window full screen (Alt+Enter in m8c).</li><li>Project &gt; SETTINGS &gt; FONT OPTIONS has a larger font.</li><li>EDIT THEME changes the screen colours.</li></ul></div>
-    <div><h3>New since manual 6.5.2</h3><ul><li>Firmware 6.6 adds Hypersynth shapes, a comb filter in ModFX and a live EQ display.</li><li>In the Song view on track 1, press [[L*2]] to select a whole row.</li><li>Tap [[X]] on a mixer or effect setting, then [[X]] in an FX column, to insert its command.</li></ul></div>
+    <div><h3>Useful links</h3><ul><li><a href="https://github.com/Dirtywave/M8Docs/blob/main/docs/M8HeadlessSetup.md">M8 Headless setup guide</a></li><li><a href="https://github.com/laamaa/m8c">m8c display app</a></li><li><a href="https://github.com/v3rm0n/awesome-m8">awesome-m8</a>: tutorials, instruments, themes and tools</li><li><a href="https://github.com/Dirtywave/M8HeadlessFirmware">Headless firmware</a>. This page was checked against the 6.6.5 changelog. The manual only covers 6.5.2.</li></ul></div>
   </div>
 </div></section>
 
@@ -421,7 +421,7 @@ const GROUPS=[
  ['Shift+X','One column selected: fill evenly between the first and last value']]],
 ['Song view',[
  ['X*2','New empty chain'],['Shift+Z>X','Clone the chain, sharing its phrases'],
- ['Shift+Z>X*2','Clone the chain and its phrases'],['Z+U/D','Jump 16 rows'],
+ ['Shift+Z>X*2','Clone the chain and its phrases'],['Shift+Z>X*3','Clone the chain, phrases and instruments'],['L*2','On track 1: select the whole row. [[Space]] cues it, [[X+U/D]] moves it'],['Z+U/D','Jump 16 rows'],
  ['L+Space','Cue this row while playing'],['Z+L/R','Solo all tracks to the left or right'],
  ['Shift+L','Live mode on or off'],['Shift+Space','Live mode: stop this track'],
  ['Z*3','Add or remove a bookmark'],['X*2','With a selection, stopped: turn it into a sample'],
@@ -445,7 +445,7 @@ const GROUPS=[
  ['X+U/D','Groove: change the swing of a pair of rows'],['X+L/R','Groove: change this row only']]],
 ['Mixer and project',[
  ['Shift+Z','Store a snapshot of the song'],['Shift+X','Go back to the snapshot'],
- ['X','Open the EQ or scope for this setting'],['X','On TEMPO: tap in time to set the speed']],
+ ['X','Open the EQ or scope for this setting'],['X','On TEMPO: tap in time to set the speed'],['X','Mixer or effect setting: remember it, so [[X]] in an FX column inserts its command']],
  'A snapshot is temporary. Save the song as well.'],
 ['File browser',[
  ['X','Open a folder or load a file'],['Space','Listen to the file'],['Z','Leave'],

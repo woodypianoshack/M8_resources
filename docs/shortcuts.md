@@ -47,6 +47,8 @@ Try Shift+X first.
 | Insert the last used chain | X | EDIT |
 | Clone the chain (same phrases inside) | Shift+(Z, X) | SHIFT+(OPTION, EDIT) |
 | Deep clone (new chain and new phrases) | Shift+(Z, X X) | SHIFT+(OPTION, EDIT twice) |
+| Deepest clone (chain, phrases and instruments; 6.6.1 or later) | Shift+(Z, X X X) | SHIFT+(OPTION, EDIT three times) |
+| Select the whole row (6.6 or later) | on track 1: Left Left | LEFT twice |
 | Cue this row while playing | hold Left, tap Space | LEFT+PLAY |
 | Solo all tracks to the left / right | Z+Left/Right | OPTION+LEFT/RIGHT |
 | Enter / leave live mode | Shift+Left | SHIFT+LEFT |

@@ -25,7 +25,7 @@ reference/     GITIGNORED
 - **Always give PC keys**, with the M8 button in brackets: Z = OPTION, X = EDIT, Left Shift = SHIFT, Space = PLAY, arrows.
   These are the m8.run defaults. m8c's defaults differ (docs/keys-and-setup.md).
 - Never commit anything from `reference/`, or any PDF. Write docs in our own words.
-- The manual is for 6.5.2; check `docs/firmware-changes.md` for newer behaviour.
+- The owner runs the latest Headless firmware (6.6.5 on 2026-12-23). The manual is for 6.5.2, so check `docs/firmware-changes.md` for newer behaviour.
 - Small text is hard for the owner to read: keep pages large and high-contrast.
 - Don't commit or push unless the owner asks.
 - The same notes are kept in the Claude project's memory for use away from the Mac. When docs change, update that copy.
