@@ -92,6 +92,8 @@ th{color:var(--dim);font-size:16px}
 #groups>div,#fxs>div,#tasks>div{break-inside:avoid;margin-bottom:34px}
 .code{font:700 20px/1.2 var(--head);color:var(--pink);white-space:nowrap}
 .fx td:first-child{width:92px}
+.dg{display:block;padding-left:2.4em;text-indent:-2.4em}
+.dg b{display:inline-block;width:2.2em;text-indent:0}
 .fx small{display:block;color:var(--dim);font-size:16px}
 .note{background:var(--hero);color:#fff;border-radius:12px;padding:16px 20px;margin-top:22px;max-width:none}
 .note kbd{background:#fff;color:#101014}.note kbd small{color:var(--hero)}.note .j{color:#fff}
@@ -250,7 +252,16 @@ footer{color:var(--dim);font-size:16px}
 <section id="fx" class="band alt"><div class="in">
   <h2>FX commands</h2>
   <p>In an FX column, hold [[X]] and tap [[U/D]] to open the list. Move with the arrows and release [[X]] to insert. Then set the value with [[X+A]].</p>
-  <p>XY means the two digits do different things. XX is one value. Times are in ticks, and a normal step is 6 ticks.</p>
+  <h3>What the two digits mean</h3>
+  <p>Every command has a two-digit value, such as 2F. There are two kinds.</p>
+  <ul>
+    <li><b>XY: two separate settings.</b> X stands for the first digit and Y for the second (not the X key). Each goes from 0 to F (0 to 15), and the list below explains them as 1st and 2nd. In PVB2F, 2 is the vibrato speed and F is the depth.</li>
+    <li><b>XX: one number.</b> Both digits together, from 00 to FF (0 to 255). In CUT2F, the value is 2F, which is 47.</li>
+  </ul>
+  <p>[[X+U/D]] changes the first digit and [[X+L/R]] changes the second.</p>
+  <p><b>Up or down:</b> many instrument commands add to the current setting. 01 to 7F goes up, FF to 80 goes down, so FF is 1 less and F0 is 16 less. They keep adding up until the next note with an instrument number. Others simply set the value.</p>
+  <p><b>Ticks</b> are the time unit. A normal step is 6 ticks.</p>
+  <p><b>Check on screen:</b> the manual lists the sequencer, mixer and effect commands, but only the common instrument ones. The other instrument and modulation names come from the firmware notes and tools for older versions, so a few may have changed. The list on your M8 shows the exact names, and its help line explains each value.</p>
   <div class="wide" id="fxs"></div>
   <p class="note"><b>Quick way:</b> highlight a setting in the Instrument view, press [[Shift+L]], then tap [[X]] in an FX column. That setting’s command is inserted for you.</p>
 </div></section>
@@ -470,12 +481,161 @@ const TASKS=[
 ['Record sound from the computer',['Make a Sampler and press [[X]] on REC.','Set SRC to USB and raise VOL.','Press [[X]] on START, then play the sound.','Crop it, name it and SAVE.']]];
 
 const FX=[
-['Rhythm and chance',[['RET XY','Repeat the note every Y ticks. X: 0 to 7 gets quieter, 8 to F louder','RET03 is a roll'],['DEL XX','Start late by XX ticks','DEL03 is half a step'],['KIL XX','Cut the note after XX ticks','KIL03 is short'],['OFF XX','Release the note after XX ticks'],['MTT XX','Nudge earlier or later by eighths of a tick'],['CHA XY','Chance, 0 never to F always. X is for everything to its left, Y to its right','CHA8F'],['NTH XY','Play only on some passes of the loop. Read the help line on screen'],['HOP XY','Phrase: go to row Y of the next phrase. Table: jump to row Y','HOPFF stops the track'],['NXT XX','Also play instrument XX on the next track']]],
-['Pitch',[['ARP XY','Fast arpeggio: the note, plus X, plus Y semitones','ARP47 major, ARP37 minor'],['ARC XY','Arpeggio style X and speed Y'],['PSL XX','Slide to this note over XX ticks'],['PBN XX','Bend up (01 to 7F) or down (80 to FF)'],['PVB XY','Vibrato: speed X, depth Y','PVB44'],['PVX XY','Extreme vibrato'],['PIT XX','Pitch in semitones','PIT0C is an octave up'],['FIN XX','Fine tuning'],['TSP XX','Transpose the whole song'],['SCA XY','Key X and scale Y for this track. SCG does the whole song']]],
-['Repeat and random',[['REP XX','Repeat the last command on each step, adding XX each time','REP00 stops it'],['RTO XX','Where REP should stop'],['RND XY','Randomise the previous command in this column'],['RNL XY','Randomise what is to the left. In FX1: the note and instrument'],['SED XX','Make random results repeat the same way']]],
-['Tables, groove and tempo',[['TBL XX','Use table XX'],['TBX XX','Run a second table as well. 00 stops it'],['THO XX','Jump to a table row'],['TIC XX','Table speed'],['GRV XX','Groove for this track. GGR does all tracks'],['TPO XX','Tempo','TPO78 is 120 BPM'],['INS XX','Change the instrument'],['SNG XX','Move this track to another song row'],['RMX XY','Move the play position of tracks to the left']]],
-['Mixer and effects',[['VMV XX','Main volume'],['VT1 to VT8','Track volumes'],['DJC XX','DJ filter. DJR is resonance, DJT the type'],['VMX VDE VRE','ModFX, delay and reverb levels'],['XDT XY','Delay time, left and right. XDF is feedback'],['XRS XX','Reverb size. XRD is decay'],['XRZ XX','Freeze the reverb. 00 releases it'],['EQM EQI','Choose the EQ for the mix or the instrument']]],
-['Instrument',[['VOL XX','Volume'],['SLI XX','Sampler: choose a slice'],['AT1 HO1 DE1','Envelope attack, hold and decay for slot 1'],['EA1 ET1','Envelope amount, and restart'],['LA1 LF1 LT1','LFO amount, speed and restart']]]];
+["Repeats and note timing","",[
+["RET XY", "Retrigger: play the note again and again", "RET03 is a steady roll, two hits per step. RET83 gets louder. RET30 is one repeat after 3 ticks", ["volume change on each repeat. 0 to 7 gets quieter, 8 to F gets louder", "ticks between repeats, 1 to F. If Y is 0, it repeats once after X ticks"]],
+["DEL XX", "Delay the row by XX ticks. In a table: hold the table for XX ticks", "DEL03 is half a step late"],
+["KIL XX", "Cut the note dead after XX ticks", "KIL00 at once, KIL03 after half a step"],
+["OFF XX", "Release the note after XX ticks. An ADSR envelope plays its release", "OFF06 is one step"],
+["MTT XX", "Nudge the row by eighths of a tick. 01 to 7F later, FF down to 80 earlier. Earlier does not work on the first row of a phrase. Does nothing in tables", "MTT04 is half a tick late, MTTFC is half a tick early"]]],
+["Chance and conditions","",[
+["CHA XY", "Chance, in a phrase. 0 never, 4 about a quarter, 8 about half, C about 80%, F always", "CHA8F: the note plays half the time, commands to the right always work", ["chance for everything to the left, including the note", "chance for everything to the right"]],
+["CHA XX", "Chance, in a table. One value for everything to the left. 00 never, 80 half, FF always", "CHA40 is a quarter of the time"],
+["NTH XY", "Play only on some passes of the loop, in a phrase. The help line at the bottom of the screen spells out the pattern as you change it", "", ["which passes to skip for everything to the left", "which passes to skip for everything to the right"]],
+["NTH XX", "The same in a table. One value for everything to the left"],
+["RND XY", "Randomise the previous command in this column", "RND0F changes only the second digit", ["how far the first digit can vary. 0 not at all, F fully", "how far the second digit can vary. 0 not at all, F fully"]],
+["RNL XY", "Randomise the command to the left", "RNL0F after a CUT command changes only its second digit. In FX1, phrase: X and Y affect the note and instrument. In a table: the note and velocity", ["how far the first digit can vary. 0 to F", "how far the second digit can vary. 0 to F"]],
+["SED XX", "Set the random seed for this track, so random results come out the same each time", "SED01 at the start of a phrase"]]],
+["Pitch","",[
+["ARP XY", "Fast three-note arpeggio: the note, then two more. Counts notes of the scale if one is set", "ARP37 minor, ARP47 major, ARP0C octaves", ["second note, 0 to F semitones up", "third note, 0 to F semitones up"]],
+["ARC XY", "How ARP plays", "ARC03 is a new note every 3 ticks", ["mode: direction and number of octaves. The help line names each one", "speed: ticks per note"]],
+["PSL XX", "Slide to this note over XX ticks", "PSL06 takes one step"],
+["PBN XX", "Keep bending. 01 to 7F up, FF down to 80 down. Further from 00 is faster", "PBN04 slow rise, PBNFC slow fall"],
+["PVB XY", "Vibrato", "PVB2F is slow and very deep, PVBF2 is fast and shallow", ["speed, 0 to F", "depth, 0 to F"]],
+["PVX XY", "Extreme vibrato: faster and deeper than PVB", "PVX44", ["speed, 0 to F", "depth, 0 to F"]],
+["SCA XY", "Scale for this track", "SCA01 is key C with scale 1", ["key: 0 is C, 1 is C#, up to B for B", "scale number, 0 to F"]],
+["SCG XY", "Scale for the whole song", "SCG90 is key A with scale 0", ["key: 0 is C, 1 is C#, up to B for B", "scale number, 0 to F"]],
+["TSP XX", "Transpose the whole song in semitones", "TSP02 is up a tone, TSPFE is down a tone"]]],
+["Repeat a command","",[
+["REP XX", "Repeat the last command in this column on every step, adding XX each time. Runs until another command or REP00. ^^ shows it is still running", "CUT20 then REP04 opens the filter. REPFC goes down by 4 each step"],
+["RTO XX", "The value where REP should stop and hold", "CUT20, REP04, then RTO80"]]],
+["Moving around the song","",[
+["HOP XY", "In a phrase: jump to the next phrase. HOPFF is special and stops the track", "HOP00 cuts the phrase short", ["not used", "row to start on in the next phrase, 0 to F"]],
+["HOP XY", "In a table: jump to another row of this column. Hopping to its own row pauses it", "HOP00 loops for ever, HOP20 goes back to row 0 twice", ["how many times. 0 is for ever", "row to jump to, 0 to F"]],
+["SNG XX", "Move this track up or down the song by XX rows. Ignored if nothing is there. Not for tables", "SNG01 next row, SNGFF one row back"],
+["RMX XY", "Remix: move the tracks to the left to another phrase row", "", ["which tracks to the left. The help line shows which", "phrase row to play from, 0 to F"]]]],
+["Tables, groove and tempo","",[
+["TBL XX", "Use table XX for this instrument", "TBL05"],
+["TBX XX", "Run table XX as an extra table alongside. TBX00 stops it", "TBX80"],
+["THO XX", "Jump every column of the table to a row, 00 to 0F", "THO08"],
+["TIC XX", "Table speed. 01 to FB is ticks per row. In a table it sets only its own column", "TIC06 is one row per step. TIC00 is one row per note. FC uses the octave, FD the velocity and FE the note to choose the row. FF is very fast (200 Hz)"],
+["GRV XX", "Groove number for this track. Stays until the next GRV", "GRV01"],
+["GGR XX", "Groove number for all tracks", "GGR01"],
+["TPO XX", "Song tempo, in hex", "TPO78 is 120 BPM, TPO80 is 128, TPO8C is 140"]]],
+["Playing other instruments","",[
+["INS XX", "Play or change to instrument XX", "INS03"],
+["NXT XX", "Also play instrument XX on the next track, with the same note and velocity. Not on track 8", "NXT04 makes a layer"]]],
+["Main mix","",[
+["VMV XX", "Main volume"],
+["VT1 to VT8 XX", "Volume of track 1 to 8", "VT300 silences track 3"],
+["VMX XX", "ModFX volume in the mix"],
+["VDE XX", "Delay volume in the mix"],
+["VRE XX", "Reverb volume in the mix"],
+["EQM XX", "Which EQ, 00 to 7F, the whole mix uses"],
+["EQI XX", "Which EQ, 00 to 7F, this instrument uses"],
+["DJC XX", "DJ filter position. 80 is off, lower and higher filter from each side", "DJC40"],
+["DJR XX", "DJ filter resonance"],
+["DJT XX", "DJ filter type"]]],
+["ModFX","Chorus, phaser and flanger.",[
+["XMT XX", "Effect type and phase position. The help line shows what you have chosen"],
+["XMM XX", "Depth"],
+["XMF XX", "Speed"],
+["XMW XX", "Stereo width. 00 is mono, FF is widest"],
+["XMR XX", "How much goes on to the reverb"]]],
+["Delay","",[
+["XDT XY", "Delay time, in large jumps", "XDT36: right side is longer than left", ["left time, 0 to F", "right time, 0 to F"]],
+["XDF XX", "Feedback: how many echoes"],
+["XDW XX", "Stereo width. 00 is mono, FF is widest"],
+["XDR XX", "How much goes on to the reverb"]]],
+["Reverb","",[
+["XRS XX", "Room size"],
+["XRD XX", "Decay: how long it lasts"],
+["XRM XX", "Modulation depth"],
+["XRF XX", "Modulation speed"],
+["XRW XX", "Stereo width. 00 is mono, FF is widest"],
+["XRZ XX", "Freeze. 00 is off, 01 to FF is on", "XRZ01 holds the sound"]]],
+["Audio inputs","The line input ones need M8 hardware with a line input.",[
+["IVO XX", "Line input volume"],
+["IMX XX", "Line input to ModFX"],
+["IDE XX", "Line input to delay"],
+["IRV XX", "Line input to reverb. May appear as IRE"],
+["IV2 IM2 ID2 IR2 XX", "The same four for the right input, when the input is set to dual mono"],
+["USB XX", "USB input volume"]]],
+["Every sound instrument","For Wavsynth, Macrosynth, Sampler, FM Synth and Hypersynth.",[
+["VOL XX", "Volume up or down from its current value", "VOLF0 is 16 quieter"],
+["PIT XX", "Pitch up or down in semitones", "PIT0C is an octave up, PITF4 an octave down"],
+["FIN XX", "Fine tuning, up to a semitone either way", "FIN10 slightly sharp, FINF0 slightly flat"],
+["FLT or FIL XX", "Filter type"],
+["CUT XX", "Filter cutoff", "CUT10 opens it a little, CUTF0 closes it a little"],
+["RES XX", "Filter resonance"],
+["AMP XX", "Amp drive"],
+["LIM XX", "Limiter type"],
+["PAN XX", "Left and right position"],
+["DRY XX", "Dry level: the sound without effects"],
+["SMX or SCH XX", "Send to ModFX. SCH on older firmware, and SMX is our guess at the new name"],
+["SDL XX", "Send to delay"],
+["SRV XX", "Send to reverb"],
+["ERR XX", "Randomise pitch and other settings by XX. Not on Hypersynth", "ERR08 for small changes on each note"]]],
+["Wavsynth","",[
+["OSC XX", "Shape or wavetable"],
+["SIZ XX", "Size: horizontal size of the wave"],
+["MUL XX", "Mult: repeats the wave"],
+["WRP XX", "Warp: skews the wave"],
+["MIR XX", "Mirror. On wavetables it is SCAN, which sweeps the table"],
+["SNC XX", "Start position of the wave"]]],
+["Macrosynth","",[
+["OSC XX", "Which model"],
+["TBR XX", "Timbre"],
+["COL XX", "Color"],
+["DEG XX", "Degrade: lower sample rate"],
+["RED XX", "Redux: lower bit rate"],
+["TRG XX", "Strike the model again. For struck and plucked models"]]],
+["Sampler","",[
+["PLY XX", "Play mode: forward, reverse, loop and so on"],
+["STA XX", "Start point. Also restarts the sample from there", "STA80 is the middle, if START was 00"],
+["LOP XX", "Loop start"],
+["LEN XX", "Length"],
+["DEG XX", "Degrade: lower sample rate"],
+["SLI XX", "Play slice number XX", "SLI03 is the fourth slice"]]],
+["FM Synth","",[
+["ALG XX", "Algorithm: how the four operators connect"],
+["FM1 to FM4 XX", "The four macros, MOD1 to MOD4"],
+["FMP or SNC XX", "Phase position. SNC00 can remove a click"]]],
+["Hypersynth","",[
+["CRD XX", "Which of the 16 stored chords", "CRD02"],
+["SHF XX", "Shift: fades between the first three notes and the last three. Up or down from its current value"],
+["SWM XX", "Swarm: detunes the oscillators. Up or down from its current value"],
+["WID XX", "Stereo width"],
+["SUB XX", "Sub oscillator. Below 80 is two octaves down, above 80 is one octave down"],
+["SNC XX", "Oscillator phase. Above 80 turns half of them upside down, for a pulse sound"],
+["CVO XX", "Not explained in any source we found. Read its help line"]]],
+["MIDI Out and External","",[
+["VOL XX", "Volume, sent as MIDI CC 7"],
+["PIT XX", "Pitch up or down in semitones"],
+["MPG XX", "Program change", "MPG00 is often shown as program 1 on the synth"],
+["MPB XX", "Bank"],
+["ADD XX", "Add one note above or below, counted in the scale", "ADD07, or ADDF4 for 12 below"],
+["CHD XY", "Add two notes to make a chord, counted in the scale", "CHD37 minor, CHD47 major", ["second note, 0 to F up", "third note, 0 to F up"]],
+["CCA to CCJ XX", "The MIDI controls set up in the instrument. External has fewer than MIDI Out"]]],
+["Envelopes","Each instrument has 4 modulation slots. The last character is the slot, so AT1 is attack in slot 1 and AT3 is attack in slot 3.",[
+["EA1 XX", "Amount"],
+["AT1 XX", "Attack (AHD, ADSR, Trig)"],
+["HO1 XX", "Hold (AHD, Trig)"],
+["DE1 XX", "Decay. On a Trig envelope it may be SU1"],
+["SU1 XX", "Sustain (ADSR)"],
+["PK1 XX", "Peak (Drum)"],
+["BO1 XX", "Body (Drum)"],
+["ET1 XX", "Restart. 01 to FF restarts it, 00 does nothing", "ET101 restarts slot 1"]]],
+["LFO and tracking","Also numbered 1 to 4 for the slot.",[
+["LA1 XX", "LFO amount"],
+["LO1 XX", "LFO shape"],
+["LS1 XX", "LFO trigger mode"],
+["LF1 XX", "LFO speed"],
+["LT1 XX", "Restart the LFO from position XX", "LT100 from the start, LT180 from halfway"],
+["TA1 XX", "Tracking amount"],
+["TS1 XX", "Tracking source, such as note or velocity"],
+["TL1 XX", "Tracking low value"],
+["TH1 XX", "Tracking high value"],
+["TX1 XX", "Listed for Tracking but not explained in any source we found"]]]];
 
 const VIEWS=[
 [3,1,'Scale','Choose the key and which notes are allowed.'],
@@ -495,7 +655,7 @@ for(const n of all('p,li,td'))if(n.innerHTML.includes('[['))n.innerHTML=txt(n.in
 $('[data-rows=first]').innerHTML=rows(FIRST);
 $('#groups').innerHTML=GROUPS.map(([h,r,n])=>`<div data-g><h3>${h}</h3><table class="keys"><tbody>${rows(r)}</tbody></table>${n?`<p style="margin-top:10px">${txt(n)}</p>`:''}</div>`).join('');
 $('#tasks').innerHTML=TASKS.map(([h,s])=>`<div data-g><h3>${h}</h3><ol>${s.map(x=>`<li>${txt(x)}</li>`).join('')}</ol></div>`).join('');
-$('#fxs').innerHTML=FX.map(([h,r])=>`<div data-g><h3>${h}</h3><table class="fx"><tbody>${r.map(([c,d,e])=>`<tr><td class="code" style="white-space:normal">${c}</td><td>${d}${e?`<small>${e}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`).join('');
+$('#fxs').innerHTML=FX.map(([h,n,r])=>`<div data-g><h3>${h}</h3>${n?`<p>${n}</p>`:''}<table class="fx"><tbody>${r.map(([c,d,e,xy])=>`<tr><td class="code" style="white-space:normal">${c}</td><td>${d}${xy?`<span class="dg"><b>1st</b> ${xy[0]}</span><span class="dg"><b>2nd</b> ${xy[1]}</span>`:''}${e?`<small>${e}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`).join('');
 
 // view map
 $('#grid').innerHTML=VIEWS.map(([c,r,n,,w],i)=>`<button type="button" data-i="${i}" style="grid-column:${c}/span ${w||1};grid-row:${r}">${n}</button>`).join('');
