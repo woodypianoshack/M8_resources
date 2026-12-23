@@ -1,0 +1,14 @@
+# Dirtywave manual, layout image and their Markdown conversion (copyrighted, local only)
+reference/
+*.pdf
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+.venv/
+venv/
+
+# Local settings
+.claude/settings.local.json
